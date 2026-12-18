@@ -2,89 +2,83 @@ package main
 
 import (
 	"fmt"
-	"os"
 	// "myFirstGoProject/pacote"
 )
 
 func main() {
-	// fmt.Println("Hello World!")
-	// fmt.Println(pacote.Foo)
-	// fmt.Println(pacote.bar) Erro por culpa do bar ser letra minuscula
-	// fmt.Println(pacote.Bar) // Não da erro pq o nome é publico, ou seja, com letra maiuscula
-
-	// fmt.Println(somar(3, 4))
-
-/* 	for i := 0; i < 10; i++ {
-		fmt.Println(i)
-	}  */
-	/* i := 0
-	for {
-		if i > 5 {
-			break
-		} else {
-			fmt.Println(i)
-			i++
-		}
-	} */
-
-/* 	arr := [10]int{1,2,3,4,5,6,7,8,9,10}
-	for _, el := range arr {
-		fmt.Println(el)
-	} */
-
-/* 	for range 10 {
-		
-	} */
-
-	// if
-
-	/* if 1 < 2 {
-		fmt.Println("1 é menor que 2")
-	} */
-
-	// do(1)
-	x := doDefer()
+	// x := 10
+	// f := 34
+	// var y *int
 	
-	fmt.Println(x)
-}
-func doDefer() int {
-	file, err := os.Open("foo.txt")
-	defer fmt.Println("world")
-	fmt.Println("Hello")
-	return 10
-}
-
-
-/* func do(num int) {
-	switch num {
-	case 1:
-		fmt.Println(1)
-		fallthrough
-	case 2:
-		fmt.Println(2)
-	case 3:
-		fmt.Println(3)
-	case 4:
-		fmt.Println(4)
-	default:
-		fmt.Println("Final")
+	// fmt.Println(y)
+	// doSome(y)
+	/* 	m := map[string]int {
+	"Pedro": 23,
+	"Joao": 12,
+	"Vinicius": 55,
 	}
-} */
-
-
-
-
-/* func somar(a, b int) int {
-	return a + b
-} */
-
-/* func dividir(a,b int) (res int, rem int) {
-	// res := a/b //declarando variavel :=
-	res = a/b //alterando variavel =
-	// rem := a%b // declarando variavel :=
-	rem = a%b // alterando variavel =
-
-	return res, rem
-} */
-
-// var arr = [3]int{1,2,3}
+	// mF := make(map)
+	
+	m["Arthur"] = 32
+	
+	valor, ok := m["Joao"]
+	
+	fmt.Println(m, valor, ok)
+	
+	for k, v := range m {
+	fmt.Println(k, v)
+	} */
+	
+	// arr := [3]int{1,2,3}
+	
+	// slice := arr[:2]
+	// slice[3] = 4
+	
+	// islaice := []int{1,2,3}
+	
+	// islaice[3] = 4
+	
+	// fmt.Println(slice)
+	
+	// slice := arr[1:4]
+	
+	// fmt.Println(slice)
+	
+	/* 
+	1. percorrer a string
+	2. construir o slice com o tamanho da metade do len da string e +1 caso seja impar (len(str) / 2 + len(str) % 2)
+	3. percorrer o slice colando a concatenação das letras
+	
+	*/
+	
+	var str = "abc"
+	var tamanho = len(str) / 2 + len(str) % 2
+	var slice = make([]string, tamanho)
+	var j = 0
+	
+	
+	for i := 0; i <= len(slice); i++ {
+		for {
+			fmt.Println(j, i, len(str) , len(slice),"antes do if")
+			if j + 1 < len(str) {
+				fmt.Println("aqui")
+				slice[i] = string(str[j]) + string(str[j])
+				j += 2
+				fmt.Println(slice)
+				break
+			}else{
+				slice[i - 1] = string(str[j]) + "_"
+				fmt.Println(j, i, slice, "else")
+				break
+			}
+		}
+	}
+		
+	
+}
+	
+	/* func doSome(x *int) {
+	*x = 100
+	fmt.Println(x, *x, &x)
+	} */ 
+	
